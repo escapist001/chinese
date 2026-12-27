@@ -10,22 +10,31 @@ CN.views.search = function () {
   wrap.append(el('h1', { class: 'view-h' }, 'Словарь курса'));
 
   const input = el('input', { class: 'search-input', placeholder: 'Иероглиф, пиньинь или перевод…', type: 'text', 'aria-label': 'Поиск по словарю' });
+  input.setAttribute('aria-describedby', 'search-help');
+  input.setAttribute('autocomplete', 'off');
+  input.setAttribute('autocapitalize', 'none');
+  input.setAttribute('spellcheck', 'false');
+  const clear = el('button', { class: 'btn btn-ghost', type: 'button', disabled: true }, 'Очистить');
+  const meta = el('div', { class: 'search-meta', id: 'smeta', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
   const results = el('div', { class: 'words-list' });
   wrap.append(
-    el('div', { class: 'search-wrap' }, [ icon('search'), input ]),
-    el('div', { class: 'search-meta', id: 'smeta' }, `Всего слов: ${CN.allWords.length}`),
+    el('div', { class: 'search-controls' }, [el('div', { class: 'search-wrap' }, [ icon('search'), input ]), clear]),
+    el('p', { class: 'search-help', id: 'search-help' }, 'Можно без знаков тона: ni hao или ni3 hao3. Для ü подойдут v и u:.'),
+    meta,
     results,
   );
 
   function run(q) {
-    q = q.trim().toLowerCase();
-    const list = !q ? CN.allWords
-      : CN.allWords.filter(w =>
-          w.hanzi.includes(q) || w.pinyin.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q));
+    const list = CN.search.search(CN.allWords, q);
+    clear.disabled = !q;
     results.innerHTML = '';
-    list.slice(0, 120).forEach(w => results.append(CN.c.wordRow(w)));
-    CN.u.$('#smeta', wrap).textContent = `Найдено: ${list.length}`;
+    list.forEach(w => results.append(CN.c.wordRow(w)));
+    if (!list.length) results.append(el('p', { class: 'search-help' }, 'Совпадений нет. Попробуй часть слова или перевод.'));
+    meta.textContent = `Найдено: ${list.length}`;
   }
+  function reset() { input.value = ''; run(''); input.focus(); }
+  clear.addEventListener('click', reset);
+  input.addEventListener('keydown', (event) => { if (event.key === 'Escape' && input.value) { event.preventDefault(); reset(); } });
   input.addEventListener('input', () => run(input.value));
   run('');
   setTimeout(() => input.focus(), 50);

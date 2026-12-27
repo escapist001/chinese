@@ -140,6 +140,16 @@
   border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); outline:none; transition:border-color .2s; }
 .search-input:focus { border-color:var(--vermilion); }
 .search-meta { color:var(--ink-soft); font-weight:700; margin-bottom:14px; }
+.search-controls { display:flex; gap:10px; align-items:center; }
+.search-controls .search-wrap { flex:1; min-width:0; }
+.search-controls .btn { flex:none; }
+.search-help { color:var(--ink-soft); line-height:1.55; margin:0 0 16px; }
+@media (max-width:480px) { .search-controls { flex-wrap:wrap; } .search-controls .search-wrap { flex-basis:100%; margin-bottom:0; } }
+@media (max-width:480px) {
+  .view-search .word-row { display:grid; grid-template-columns:auto minmax(0,1fr); }
+  .view-search .wr-mid { overflow-wrap:anywhere; }
+  .view-search .wr-actions { grid-column:1 / -1; justify-content:flex-end; }
+}
 .settings-list { display:flex; flex-direction:column; gap:14px; margin-top:10px; }
 .set-row { display:flex; align-items:center; justify-content:space-between; gap:16px; background:var(--surface);
   border-radius:var(--radius-sm); padding:16px 20px; box-shadow:var(--shadow-sm); border:1px solid var(--line); flex-wrap:wrap; }

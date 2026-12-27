@@ -4,7 +4,7 @@
      при онлайне всегда свежее (обновления видны сразу), офлайн — из кэша.
    • тяжёлое и неизменное (mp3/шрифты/иконки/CDN) — cache-first.
    ВАЖНО: при каждом релизе меняем VERSION — иначе старый кэш не очистится. */
-const VERSION = 'v6-2026-07-08';
+const VERSION = 'v7-2026-12-27-search';
 const CACHE = 'cn-trainer-' + VERSION;
 
 const SHELL = [
@@ -12,7 +12,7 @@ const SHELL = [
   'css/base.css', 'css/components.css', 'css/views.css', 'css/extra.css',
   'audio/manifest.js',
   'js/data/pinyin.js', 'js/data/lessons.js', 'js/data/drills.js', 'js/data/reference.js',
-  'js/core/utils.js', 'js/core/icons.js', 'js/core/fx.js', 'js/core/store.js',
+  'js/core/utils.js', 'js/core/search.js', 'js/core/icons.js', 'js/core/fx.js', 'js/core/store.js',
   'js/core/audio.js', 'js/core/speech.js', 'js/core/theme.js', 'js/core/mascot.js', 'js/core/router.js',
   'js/components.js',
   'js/views/home.js', 'js/views/lesson.js', 'js/views/pinyin.js', 'js/views/tonestudio.js',
