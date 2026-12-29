@@ -23,7 +23,7 @@ CN.views.pinyin = function () {
   wrap.append(el('div', { class: 'tones-grid' }, CN.tones.map(t =>
     el('div', { class: 'tone-card tone-' + t.contour, onclick: () => CN.audio.speak(t.hanzi) }, [
       el('div', { class: 'tone-num' }, t.num === 5 ? 'лёгкий' : t.num + ' тон'),
-      el('div', { class: 'tone-curve' }, toneCurve(t.contour)),
+      el('div', { class: 'tone-curve' }, CN.toneCurve(t.contour)),
       el('div', { class: 'tone-zi' }, t.hanzi),
       el('div', { class: 'tone-pinyin' }, t.sample),
       el('div', { class: 'tone-ru' }, t.ru),
@@ -64,17 +64,18 @@ CN.views.pinyin = function () {
     ]))));
 
   return wrap;
+};
 
-  // маленькая визуализация мелодии тона
-  function toneCurve(kind) {
-    const map = {
-      'flat-high': 'M4,8 L40,8', 'rising': 'M4,30 L40,6',
-      'dip': 'M4,12 Q22,38 40,8', 'falling': 'M4,6 L40,30', 'neutral': 'M4,20 L40,20',
-    };
-    const ns = 'http://www.w3.org/2000/svg';
-    const s = document.createElementNS(ns, 'svg');
-    s.setAttribute('viewBox', '0 0 44 38'); s.setAttribute('class', 'curve');
-    s.innerHTML = `<path d="${map[kind]}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`;
-    return s;
-  }
+// Фонетика и диктант показывают одни и те же контуры.
+CN.toneCurve = function (kind) {
+  const map = {
+    'flat-high': 'M4,8 L40,8', 'rising': 'M4,30 L40,6',
+    'dip': 'M4,12 Q22,38 40,8', 'falling': 'M4,6 L40,30', 'neutral': 'M4,20 L40,20',
+  };
+  const ns = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(ns, 'svg');
+  s.setAttribute('viewBox', '0 0 44 38'); s.setAttribute('class', 'curve');
+  s.innerHTML = `<path d="${map[kind]}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`;
+  s.setAttribute('aria-hidden', 'true');
+  return s;
 };

@@ -99,6 +99,7 @@ CN.views.home = function () {
     ['ear', 'Минимальные пары', '#/minpairs'],
     ['seal', 'Собрать фразы', '#/build'],
     ['speaker', 'Диктант', '#/dictation'],
+    ['ear', 'Тоны на слух', '#/dictation/tones'],
     ['doc', 'Чтение', '#/read'],
     ['play', 'Аудирование', '#/listening'],
     ['chart', 'Без конца', '#/endless'],

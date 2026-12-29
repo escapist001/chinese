@@ -38,6 +38,9 @@ test('офлайн-словарь входит в комплект, все фа�
   const app = worker();
   await app.call('install');
   assert.ok(app.files().includes('js/core/search.js'));
+  assert.ok(app.files().includes('js/core/toneDictation.js'));
+  assert.ok(app.files().includes('js/views/toneDictation.js'));
+  assert.ok(app.files().includes('css/tone-dictation.css'));
   for (const file of app.files()) assert.ok(fs.existsSync(path.join(__dirname, '..', file)), file);
 });
 test('при обновлении остаются текущая версия и файлы соседних приложений', async () => {

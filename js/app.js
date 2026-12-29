@@ -10,6 +10,8 @@
   R.add('review', 'review');
   R.add('tonegame', 'tonegame');
   R.add('dictation', 'dictation');
+  R.add('dictation/tones', 'toneDictation');
+  R.add('dictation/tones/:id', 'toneDictation');
   R.add('mistakes', 'mistakes');
   R.add('build/:id', 'build');
   R.add('build', 'build');

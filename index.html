@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/views.css" />
   <link rel="stylesheet" href="css/extra.css" />
+  <link rel="stylesheet" href="css/tone-dictation.css" />
 
   <!-- Анимация порядка черт иероглифов (подключается из интернета) -->
   <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js" defer></script>
@@ -71,6 +72,7 @@
   <!-- ядро -->
   <script src="js/core/utils.js"></script>
   <script src="js/core/search.js"></script>
+  <script src="js/core/toneDictation.js"></script>
   <script src="js/core/icons.js"></script>
   <script src="js/core/fx.js"></script>
   <script src="js/core/store.js"></script>
@@ -89,6 +91,7 @@
   <script src="js/views/quiz.js"></script>
   <script src="js/views/review.js"></script>
   <script src="js/views/practice.js"></script>
+  <script src="js/views/toneDictation.js"></script>
   <script src="js/views/games.js"></script>
   <script src="js/views/methodology.js"></script>
   <script src="js/views/profile.js"></script>
@@ -124,7 +127,7 @@
         var refreshing = false;
         navigator.serviceWorker.addEventListener('controllerchange', function () {
           if (!controlled) { controlled = true; return; }
-          if (refreshing || document.querySelector('.dict-round[open], .search-input:not(:placeholder-shown)')) return;
+          if (refreshing || document.querySelector('.dict-round[open], .tone-dictation, .search-input:not(:placeholder-shown)')) return;
           refreshing = true;
           location.reload();
         });

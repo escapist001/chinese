@@ -4,13 +4,14 @@
      при онлайне всегда свежее (обновления видны сразу), офлайн — из кэша.
    • тяжёлое и неизменное (mp3/шрифты/иконки/CDN) — cache-first.
    ВАЖНО: при каждом релизе меняем VERSION — иначе старый кэш не очистится. */
-const VERSION = 'v8-2026-12-30-dictionary';
+const VERSION = 'v9-2026-12-30-tone-dictation';
 const PREFIX = 'cn-trainer-';
 const CACHE = PREFIX + VERSION;
 
 const SHELL = [
   './', 'index.html', 'manifest.json',
   'css/base.css', 'css/components.css', 'css/views.css', 'css/extra.css',
+  'css/tone-dictation.css', 'js/core/toneDictation.js', 'js/views/toneDictation.js',
   'audio/manifest.js',
   'js/data/pinyin.js', 'js/data/lessons.js', 'js/data/drills.js', 'js/data/reference.js',
   'js/core/utils.js', 'js/core/search.js', 'js/core/icons.js', 'js/core/fx.js', 'js/core/store.js',

@@ -88,6 +88,7 @@ CN.views.dictation = function () {
   const wrap = el('div', { class: 'view view-dictation' });
   wrap.append(el('button', { class: 'back-link', onclick: () => CN.router.go('#/home') }, [ icon('arrowLeft'), 'на главную' ]));
   wrap.append(el('h1', { class: 'view-h' }, 'Диктант'));
+  wrap.append(el('a', { class: 'tone-mode-link', href: '#/dictation/tones' }, [icon('ear'), 'Тоны на слух · разбор по слогам']));
   wrap.append(el('p', { class: 'view-lead' }, 'Послушай слово и набери его пиньинем (тоны можно не ставить). Например: ni hao.'));
   const bar = el('div', { class: 'qbar' }, el('i', {}));
   const stage = el('div', { class: 'qstage' });
