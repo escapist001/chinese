@@ -5,7 +5,7 @@
 <a href="https://escapist001.github.io/chinese/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/preview/cover.jpg">
-    <img src="docs/preview/cover.webp" width="100%" alt="Карточки с иероглифами 中文 и четыре варианта произношения слога ma">
+    <img src="docs/preview/cover.webp" width="100%" alt="В диктанте 你好 можно замедлить запись и исправить тон второго слога с hào на hǎo">
   </picture>
 </a>
 
