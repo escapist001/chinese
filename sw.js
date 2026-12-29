@@ -4,8 +4,9 @@
      при онлайне всегда свежее (обновления видны сразу), офлайн — из кэша.
    • тяжёлое и неизменное (mp3/шрифты/иконки/CDN) — cache-first.
    ВАЖНО: при каждом релизе меняем VERSION — иначе старый кэш не очистится. */
-const VERSION = 'v7-2026-12-30-dictionary';
-const CACHE = 'cn-trainer-' + VERSION;
+const VERSION = 'v8-2026-12-30-dictionary';
+const PREFIX = 'cn-trainer-';
+const CACHE = PREFIX + VERSION;
 
 const SHELL = [
   './', 'index.html', 'manifest.json',
@@ -24,12 +25,13 @@ const SHELL = [
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).catch(() => {})));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
 });
 
 self.addEventListener('activate', (e) => {
+  // Другие приложения на том же домене GitHub Pages хранят свои файлы отдельно.
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+    Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 // позволяем странице форсировать активацию нового worker'а
@@ -43,18 +45,23 @@ function networkFirst(req) {
       caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
     }
     return res;
-  }).catch(() => caches.match(req).then(r => r || caches.match('index.html')));
+  }).catch(() => caches.open(CACHE).then(async cache => {
+    const hit = await cache.match(req);
+    if (hit) return hit;
+    if (req.mode === 'navigate') return (await cache.match('index.html')) || Response.error();
+    return Response.error();
+  }));
 }
 
 // cache-first: из кэша мгновенно, иначе сеть + дозапись
 function cacheFirst(req) {
-  return caches.match(req).then(cached => cached || fetch(req).then(res => {
+  return caches.open(CACHE).then(cache => cache.match(req)).then(cached => cached || fetch(req).then(res => {
     if (res && (res.ok || res.type === 'opaque')) {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
     }
     return res;
-  }).catch(() => cached));
+  }).catch(() => Response.error()));
 }
 
 self.addEventListener('fetch', (e) => {
