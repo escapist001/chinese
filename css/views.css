@@ -140,6 +140,16 @@
   border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); outline:none; transition:border-color .2s; }
 .search-input:focus { border-color:var(--vermilion); }
 .search-meta { color:var(--ink-soft); font-weight:700; margin-bottom:14px; }
+.search-controls { display:flex; gap:10px; align-items:center; }
+.search-controls .search-wrap { flex:1; min-width:0; }
+.search-controls .btn { flex:none; }
+.search-help { color:var(--ink-soft); line-height:1.55; margin:0 0 16px; }
+@media (max-width:480px) { .search-controls { flex-wrap:wrap; } .search-controls .search-wrap { flex-basis:100%; margin-bottom:0; } }
+@media (max-width:480px) {
+  .view-search .word-row { display:grid; grid-template-columns:auto minmax(0,1fr); }
+  .view-search .wr-mid { overflow-wrap:anywhere; }
+  .view-search .wr-actions { grid-column:1 / -1; justify-content:flex-end; }
+}
 .settings-list { display:flex; flex-direction:column; gap:14px; margin-top:10px; }
 .set-row { display:flex; align-items:center; justify-content:space-between; gap:16px; background:var(--surface);
   border-radius:var(--radius-sm); padding:16px 20px; box-shadow:var(--shadow-sm); border:1px solid var(--line); flex-wrap:wrap; }
@@ -484,3 +494,33 @@ input[type="range"] { accent-color:var(--vermilion); }
 }
 
 @media (max-width:560px){ .q-options { grid-template-columns:1fr; } .nav-link { padding:7px 9px; font-size:14px; } }
+
+.dict-launch, .dict-head, .dict-actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; justify-content: space-between; }
+.dict-launch { margin-bottom: 1rem; }
+.dict-launch .search-meta { margin: 0; }
+.dict-launch .btn, .dict-round .btn { padding: .8rem 1.05rem; min-height: 44px; }
+.btn.dict-solid { background: var(--ink); color: var(--paper); }
+.view-search button:disabled { opacity: .48; cursor: default; }
+.dict-round { margin: auto; width: min(94vw, 430px); max-height: 92dvh; padding: 1.25rem; color: var(--ink); background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.dict-round::backdrop { background: rgba(15, 16, 15, .55); }
+.dict-head h2 { font: 600 1.3rem var(--display); margin: 0; }
+.dict-head button { color: var(--ink); font-size: 1.5rem; border: 0; background: var(--paper); cursor: pointer; border-radius: 50%; width: 44px; height: 44px; }
+.dict-body progress { appearance: none; width: 100%; margin-top: .75rem; background: var(--paper-2); accent-color: var(--celadon); overflow: hidden; border: none; border-radius: 1rem; height: .3rem; }
+.dict-body progress::-webkit-progress-bar { background: var(--paper-2); }
+.dict-body progress::-webkit-progress-value { background: var(--celadon); }
+.dict-word, .dict-score { margin-block: 1rem; text-align: center; overflow-wrap: anywhere; }
+.dict-word > div[lang], .dict-score strong {
+  display: block; padding: 1.8rem .35rem; border: 1px solid var(--grid-border); color: var(--vermilion-dk);
+  font: 600 clamp(2.3rem,12vw,4.2rem)/1.4 var(--serif); background-color: var(--surface-2);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 2rem 2rem; background-position: center; border-radius: var(--radius-sm);
+}
+.dict-word .btn { margin-top: .75rem; border: none; color: var(--celadon-dk); }
+.dict-answer { margin-top: 1rem; font-size: 1.15rem; }
+.dict-answer b { color: var(--celadon-dk); font-size: 1.45rem; }
+.dict-answer p, .dict-score p { margin: .25rem 0; }
+.dict-actions .btn { flex: 1 1 auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .dict-round[open], .dict-answer:not([hidden]), .dict-score { animation: dict-reveal .25s cubic-bezier(.15,.83,.3,1.08); }
+  @keyframes dict-reveal { from { opacity: 0; transform: translateY(9px) scale(.96); } }
+}

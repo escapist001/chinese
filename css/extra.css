@@ -16,8 +16,9 @@
   opacity: .18; transform: scale(0); animation: rippleInk .55s ease-out forwards;
 }
 @keyframes rippleInk { to { transform: scale(1); opacity: 0; } }
-/* содержимое кнопок/карточек — поверх волны */
-.btn > *, .drill-card > *, .lesson-chip > *, .unit-check > * { position: relative; z-index: 1; }
+/* Волна не должна менять размеры кнопки между нажатием и отпусканием мыши. */
+:is(.btn, .drill-card, .lesson-chip, .unit-check, .icon-btn):has(> .ripple-ink) { overflow: clip; }
+:is(.btn, .drill-card, .lesson-chip, .unit-check) > :where(:not(.ripple-ink)) { position: relative; z-index: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }

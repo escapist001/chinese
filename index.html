@@ -70,6 +70,7 @@
   <script src="audio/manifest.js"></script><!-- карта «текст → живой голос (MP3)» -->
   <!-- ядро -->
   <script src="js/core/utils.js"></script>
+  <script src="js/core/search.js"></script>
   <script src="js/core/icons.js"></script>
   <script src="js/core/fx.js"></script>
   <script src="js/core/store.js"></script>
@@ -118,10 +119,14 @@
           reg.update().catch(function () {});
         }).catch(function () {});
 
-        // когда новый worker взял управление — один раз мягко перезагружаем страницу
+        // При первом открытии уже загружен новый код. Перезагрузка здесь стирала введённый запрос.
+        var controlled = Boolean(navigator.serviceWorker.controller);
         var refreshing = false;
         navigator.serviceWorker.addEventListener('controllerchange', function () {
-          if (refreshing) return; refreshing = true; location.reload();
+          if (!controlled) { controlled = true; return; }
+          if (refreshing || document.querySelector('.dict-round[open], .search-input:not(:placeholder-shown)')) return;
+          refreshing = true;
+          location.reload();
         });
       });
     }
